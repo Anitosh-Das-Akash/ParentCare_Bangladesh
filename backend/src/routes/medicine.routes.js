@@ -1,0 +1,11 @@
+const express = require("express");
+const authMiddleware = require("../middlewares/auth.middleware");
+const { createMedicine, getMedicines, updateMedicine, recordMedicineLog, getMedicineLogs } = require("../controllers/medicine.controller");
+const router = express.Router();
+router.use(authMiddleware);
+router.post("/", createMedicine);
+router.get("/recipient/:careRecipientId", getMedicines);
+router.patch("/:medicineId", updateMedicine);
+router.post("/:medicineId/logs", recordMedicineLog);
+router.get("/:medicineId/logs", getMedicineLogs);
+module.exports = router;

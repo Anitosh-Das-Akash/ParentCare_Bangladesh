@@ -1,0 +1,46 @@
+
+/* Global Reset */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  width: 100%;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: #374151;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Common image rule */
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Prevent unwanted horizontal overflow */
+
+body {
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}

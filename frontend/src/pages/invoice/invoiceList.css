@@ -1,0 +1,179 @@
+
+.invoice-page {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.invoice-header h1 {
+    margin: 0 0 8px;
+    color: #173f3a;
+}
+
+.invoice-header p {
+    margin: 0;
+    color: #718096;
+}
+
+.invoice-count {
+    background: #e6f4f1;
+    color: #087f6b;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.invoice-list {
+    display: grid;
+    gap: 18px;
+}
+
+.invoice-card {
+    background: #ffffff;
+    border: 1px solid #e5ecea;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.invoice-card-top,
+.invoice-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.invoice-label,
+.invoice-info span {
+    display: block;
+    color: #718096;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.invoice-card-top h3 {
+    margin: 0;
+    color: #173f3a;
+}
+
+.invoice-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-paid {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-overdue,
+.status-failed {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-refunded {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-disputed {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.invoice-info {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 22px 0;
+    margin: 18px 0;
+    border-top: 1px solid #edf0ef;
+    border-bottom: 1px solid #edf0ef;
+}
+
+.invoice-info strong {
+    color: #263d39;
+    font-size: 14px;
+    text-transform: capitalize;
+}
+
+.invoice-card-footer > span {
+    color: #718096;
+    font-size: 13px;
+}
+
+.invoice-view-btn {
+    text-decoration: none;
+    background: #087f6b;
+    color: white;
+    padding: 9px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.invoice-view-btn:hover {
+    background: #066657;
+}
+
+.invoice-empty,
+.invoice-message {
+    text-align: center;
+    padding: 55px 20px;
+    background: #ffffff;
+    border: 1px solid #e5ecea;
+    border-radius: 12px;
+    color: #718096;
+}
+
+.invoice-empty h3 {
+    color: #173f3a;
+}
+
+.invoice-error {
+    color: #b91c1c;
+}
+
+@media (max-width: 768px) {
+    .invoice-info {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .invoice-page {
+        padding: 14px;
+    }
+
+    .invoice-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .invoice-card {
+        padding: 16px;
+    }
+
+    .invoice-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

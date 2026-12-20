@@ -1,0 +1,142 @@
+
+.payment-result-page {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background: #f5f8fa;
+}
+
+.payment-result-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 45px 35px;
+    background: #ffffff;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+.payment-result-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 38px;
+    font-weight: 700;
+}
+
+.payment-success .payment-result-icon {
+    color: #16834a;
+    background: #e3f8ec;
+}
+
+.payment-failed .payment-result-icon {
+    color: #d93030;
+    background: #fdeaea;
+}
+
+.payment-cancelled .payment-result-icon {
+    color: #b7791f;
+    background: #fff4d6;
+}
+
+.payment-unknown .payment-result-icon {
+    color: #52616b;
+    background: #edf1f4;
+}
+
+.payment-result-card h1 {
+    margin-bottom: 14px;
+    color: #183b3b;
+    font-size: 28px;
+}
+
+.payment-result-card p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.payment-result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.payment-result-primary-btn,
+.payment-result-secondary-btn {
+    display: block;
+    padding: 13px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.payment-result-primary-btn {
+    color: #ffffff;
+    background: #0d9488;
+}
+
+.payment-result-primary-btn:hover {
+    background: #0f766e;
+}
+
+.payment-result-secondary-btn {
+    color: #0d9488;
+    border: 1px solid #0d9488;
+}
+
+.payment-result-secondary-btn:hover {
+    background: #e8f7f5;
+}
+
+.payment-result-home-link {
+    margin-top: 5px;
+    color: #64748b;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.payment-result-home-link:hover {
+    color: #0d9488;
+}
+
+.payment-result-note {
+    margin-top: 25px;
+    padding: 13px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+    .payment-result-card {
+        padding: 35px 22px;
+    }
+
+    .payment-result-card h1 {
+        font-size: 23px;
+    }
+}
+
+
+/* Pending Payment Status */
+
+.payment-pending .payment-result-icon {
+    background: #fff4d6;
+    color: #b7791f;
+}
+
+.payment-pending {
+    border-top: 5px solid #d69e2e;
+}
+
