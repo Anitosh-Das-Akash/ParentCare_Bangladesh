@@ -4,10 +4,11 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "test": "node --test",
-    "dev": "nodemon server.js",
-    "make:admin": "node set-admin-role.js"
-  },
+  "start": "node server.js",
+  "test": "node --test",
+  "dev": "nodemon server.js",
+  "make:admin": "node set-admin-role.js"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
