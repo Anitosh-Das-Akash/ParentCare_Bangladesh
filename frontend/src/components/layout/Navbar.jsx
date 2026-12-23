@@ -1,4 +1,5 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { useEffect } from "react";
 
 import { useAuth } from "../../context/AuthContext";
 import api from "../../services/api";
@@ -8,20 +9,53 @@ import "./Navbar.css";
 function Navbar() {
   const { user, setUser } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.pathname === "/" && location.hash) {
+      const sectionId = location.hash.replace("#", "");
+
+      const timer = setTimeout(() => {
+        const section = document.getElementById(sectionId);
+
+        if (section) {
+          section.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }
+      }, 150);
+
+      return () => clearTimeout(timer);
+    }
+  }, [location.pathname, location.hash]);
+
+  const handleSectionNavigation = (sectionId) => {
+    if (location.pathname === "/") {
+      const section = document.getElementById(sectionId);
+
+      if (section) {
+        section.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      } else {
+        navigate(`/#${sectionId}`);
+      }
+    } else {
+      navigate(`/#${sectionId}`);
+    }
+  };
 
   const handleLogout = async () => {
     try {
       await api.post("/auth/logout");
-
-      // Clear global authentication state
       setUser(null);
-
-      // Redirect to Login page
       navigate("/login");
     } catch (error) {
       console.error(
         "Logout failed:",
-        error.response?.data?.message || error.message,
+        error.response?.data?.message || error.message
       );
     }
   };
@@ -37,10 +71,21 @@ function Navbar() {
         </div>
 
         <nav className="navbar-links" aria-label="Main navigation">
-          <Link to="/#home">Home</Link>
-          <Link to="/#about">About Us</Link>
-          <Link to="/#services">Services</Link>
-          <Link to="/#how-it-works">How It Works</Link>
+          <button onClick={() => handleSectionNavigation("home")}>
+            Home
+          </button>
+
+          <button onClick={() => handleSectionNavigation("about")}>
+            About Us
+          </button>
+
+          <button onClick={() => handleSectionNavigation("services")}>
+            Services
+          </button>
+
+          <button onClick={() => handleSectionNavigation("how-it-works")}>
+            How It Works
+          </button>
         </nav>
 
         <div className="navbar-actions">
@@ -49,9 +94,11 @@ function Navbar() {
               <Link to="/dashboard" className="login-btn">
                 Dashboard
               </Link>
+
               <Link to="/parent-link" className="login-btn">
                 Family Connections
               </Link>
+
               <Link to="/parent-profile" className="login-btn">
                 Parent Profile
               </Link>
