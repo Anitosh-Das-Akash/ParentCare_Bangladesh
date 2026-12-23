@@ -8,7 +8,7 @@ function About() {
 
         <div className="about-image">
           <img
-            src="https://images.unsplash.com/photo-1516307365426-bea591f05011?w=900"
+            src="Caregiver.png"
             alt="An elderly parent spending time with family"
           />
         </div>

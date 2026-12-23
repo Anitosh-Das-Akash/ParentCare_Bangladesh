@@ -2,6 +2,8 @@
 import { Link } from "react-router-dom";
 import "./Hero.css";
 
+
+
 function Hero() {
   return (
     <section className="hero" id="home">
@@ -48,7 +50,7 @@ function Hero() {
 
         <div className="hero-image">
           <img
-            src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=900"
+            src="family.png"
             alt="Family spending quality time together"
           />
         </div>
